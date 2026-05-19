@@ -4,7 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/hooks/use-auth";
 import api from "@/lib/axios";
-import { Layers, ChevronLeft, ChevronRight, Plus, Building2, Store, ChevronDown, ChevronUp, Info, Check, X, Edit2, Home, LandPlot, Sprout, Sparkles, Upload, FileText, MapPin, Lock } from "lucide-react";
+import { Layers, ChevronLeft, ChevronRight, Plus, Building2, Store, ChevronDown, ChevronUp, Info, Check, X, Edit2, Home, LandPlot, Sprout, Sparkles, Upload, FileText, MapPin, Lock, Trash2 } from "lucide-react";
 import dynamic from "next/dynamic";
 
 const SmartLocationPicker = dynamic(
@@ -539,7 +539,10 @@ export default function MultiListPage() {
                                             )}
                                         </div>
                                         <div className="p-4">
-                                            <h4 className="font-bold text-gray-800 text-base">{u.name}</h4>
+                                            <div className="flex justify-between items-start">
+                                                <h4 className="font-bold text-gray-800 text-base">{u.name}</h4>
+                                                <button onClick={(e) => { e.stopPropagation(); setUnits(prev => prev.filter(unit => unit.id !== u.id)); if (activeUnitId === u.id) setActiveUnitId(null); }} className="text-gray-400 hover:text-red-500 p-1 -mt-1 -mr-1" title="Delete Unit"><Trash2 className="w-4 h-4" /></button>
+                                            </div>
                                             <p className="text-xs text-gray-500 font-medium mb-1 mt-1">{getSummaryLine(u)}</p>
                                             {(() => {
                                                 const unitPhotos = mediaItems.filter(m => m.taggedUnitIds.includes(u.id));
@@ -806,8 +809,8 @@ export default function MultiListPage() {
                                             <label className="text-xs font-bold text-gray-700">Facing Direction</label>
                                             <select value={activeUnit.facing} onChange={e => handleUnitUpdate('facing', e.target.value)} className="w-full rounded-lg border-gray-300 py-2.5 text-sm font-medium">
                                                 <option value="">Select Direction...</option>
-                                                <option value="North">North</option><option value="South">South</option><option value="East">East</option><option value="West">West</option>
-                                                <option value="North-East">North-East</option><option value="North-West">North-West</option><option value="South-East">South-East</option><option value="South-West">South-West</option>
+                                                <option value="NORTH">North</option><option value="SOUTH">South</option><option value="EAST">East</option><option value="WEST">West</option>
+                                                <option value="NORTH_EAST">North-East</option><option value="NORTH_WEST">North-West</option><option value="SOUTH_EAST">South-East</option><option value="SOUTH_WEST">South-West</option>
                                             </select>
                                         </div>
 
